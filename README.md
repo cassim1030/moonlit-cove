@@ -22,6 +22,7 @@ http://localhost:8080.
 - Tap **SPACE** when the bobber plunges and "!" flashes
 - Hold to wind in; ease off while the fish surges or the line snaps
 - **B** tackle shop · **L** catch log · **←/→** move along the pier · **M** mute
+  (or the on-screen shop / log buttons and the sound icon, top-right)
 
 ## Layout
 

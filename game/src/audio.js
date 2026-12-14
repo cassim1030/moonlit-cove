@@ -8,7 +8,8 @@ export class SoundBank {
   }
 
   ensure() {
-    if (this.ctx || typeof AudioContext === 'undefined') return;
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (typeof AudioContext === 'undefined') return;
     this.ctx = new AudioContext();
     this.master = this.ctx.createGain();
     this.master.gain.value = 0.5;

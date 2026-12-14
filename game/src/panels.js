@@ -81,14 +81,14 @@ export function drawShop(ctx, world, cursor) {
   ctx.fillStyle = '#ffd98a';
   ctx.font = 'bold 26px Georgia, serif';
   ctx.fillText(`◉ ${world.coins}`, 996, 118);
-  let y = 158;
+  let y = 148;
   let row = 0;
   for (const section of SHOP_SECTIONS) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ffe9b8';
     ctx.font = 'bold 20px Georgia, serif';
     ctx.fillText(section.title, 284, y);
-    y += 12;
+    y += 18;
     section.items.forEach((item, index) => {
       const owned = world.gear[section.key] >= index;
       const equipped = world.gear[section.key] === index;
@@ -110,14 +110,14 @@ export function drawShop(ctx, world, cursor) {
       ctx.fillStyle = equipped ? '#7fd8a8' : world.coins >= item.price ? '#ffd98a' : '#8a97a3';
       ctx.fillText(equipped ? 'EQUIPPED' : owned ? 'owned' : `${item.price}c`, 996, y + 32);
       ctx.textAlign = 'left';
-      y += 42;
+      y += 38;
       row += 1;
     });
-    y += 12;
+    y += 30;
   }
   ctx.fillStyle = '#b9d2e0';
   ctx.font = 'italic 18px Georgia, serif';
-  ctx.fillText('↑↓ choose · ENTER buy · B / ESC close', 284, 640);
+  ctx.fillText('↑↓ choose · ENTER buy · B / ESC close', 284, 648);
 }
 
 export function drawLog(ctx, world) {

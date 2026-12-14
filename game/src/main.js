@@ -39,7 +39,7 @@ resize();
 function handleUiKeys() {
   for (const code of input.takeUiKeys()) {
     sound.ensure();
-    if (code === 'KeyM') world.say(sound.toggleMute() ? 'Sound off.' : 'Sound on.');
+    if (code === 'KeyM') { sound.toggleMute(); refreshSoundIcon(); }
     if (screen === 'title' && code === 'Space') screen = 'play';
     else if (screen === 'play' && code === 'KeyB') { screen = 'shop'; shopCursor = 0; }
     else if (screen === 'play' && code === 'KeyL') screen = 'log';
@@ -106,4 +106,37 @@ function frame(now) {
   const line = `${world.phase} ${world.log.length} caught ${world.coins} coins`;
   if (line !== announced) { announced = line; status.textContent = line; }
 }
+
+// On-screen shortcuts: shop / log buttons bottom-left, sound icon top-right.
+// Same actions as the B / L / M keys, for mouse and touch players.
+const shortcutBar = document.createElement('div');
+shortcutBar.style.cssText = 'position:fixed;left:14px;bottom:14px;display:flex;gap:8px;z-index:10;font-family:Georgia,serif;';
+for (const [label, code] of [['商店 B', 'KeyB'], ['日誌 L', 'KeyL']]) {
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.style.cssText = 'background:rgba(16,34,52,0.85);color:#f3e5c3;border:1px solid #c9a86a;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer;';
+  btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); sound.ensure(); input.uiKeys.push(code); });
+  shortcutBar.appendChild(btn);
+}
+document.body.appendChild(shortcutBar);
+
+const soundIconBtn = document.createElement('button');
+soundIconBtn.title = '音效開關 (M)';
+soundIconBtn.style.cssText = 'position:fixed;right:14px;top:78px;z-index:10;width:44px;height:44px;display:grid;place-items:center;background:rgba(16,34,52,0.85);border:1px solid #c9a86a;border-radius:50%;cursor:pointer;padding:0;';
+function refreshSoundIcon() {
+  const waves = sound.muted
+    ? '<line x1="16" y1="9" x2="22" y2="15" stroke="#f3e5c3" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="9" x2="16" y2="15" stroke="#f3e5c3" stroke-width="2" stroke-linecap="round"/>'
+    : '<path d="M15.5 9.5a4 4 0 0 1 0 5" fill="none" stroke="#f3e5c3" stroke-width="2" stroke-linecap="round"/><path d="M18 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="#f3e5c3" stroke-width="2" stroke-linecap="round"/>';
+  soundIconBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3e5c3"/>' + waves + '</svg>';
+  soundIconBtn.style.opacity = sound.muted ? '0.55' : '1';
+}
+soundIconBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); sound.ensure(); input.uiKeys.push('KeyM'); });
+document.body.appendChild(soundIconBtn);
+refreshSoundIcon();
+window.addEventListener('pointerdown', () => sound.ensure());
+canvas.addEventListener('pointerdown', () => {
+  if (screen === 'title') screen = 'play';
+  else if (screen === 'dayend') { world.nextDay(); screen = 'play'; }
+});
+
 requestAnimationFrame(frame);

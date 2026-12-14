@@ -451,7 +451,7 @@ function drawHud(ctx, world) {
   ctx.font = '15px Georgia, serif';
   ctx.fillStyle = 'rgba(244,236,216,0.85)';
   ctx.textAlign = 'left';
-  ctx.fillText('←→ move · hold SPACE cast / wind · W/S depth · B shop · L log · M mute', 20, STAGE.height - 16);
+  ctx.fillText('←→ move · hold SPACE cast / wind · W/S depth · B shop · L log · M mute', 196, STAGE.height - 16);
 }
 
 function bar(ctx, x, y, w, h, frac, colour, label) {
